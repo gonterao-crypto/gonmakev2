@@ -69,6 +69,8 @@ bool argparse(arg& rg, int argc, char *argv[]) {
                 rg.isdemo = true;
             } else if (strn == "--rsp") {
                 rg.isrspfile = true;
+            } else if (strn == "--threadm") {
+                rg.isminthread = true;
             } else { commandlineerror(n); }
         } else if (step == argparse_step::gonmakefilewait) {
             rg.gonmakefilepath = n;
