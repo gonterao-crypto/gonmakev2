@@ -77,6 +77,7 @@ bool isrecompile(arg& a, fs::path&& objectfilepath, fs::path&& dfilepath, fs::pa
     bool objyorinew = false;
     for (int i = 0; i < dependencelist.size(); ++i) {
         fs::path& n = dependencelist[i];
+        if (!fs::exists(n)) return true;
         fs::file_time_type nfilelast = fs::last_write_time(n);
         if (nfilelast > objectfilelast) {
             objyorinew = true;
