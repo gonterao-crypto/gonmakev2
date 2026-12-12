@@ -20,6 +20,7 @@ int main(int argc, char *argv[]) {
         std::cout << "isbuildfilesecho: "; cout_bool(mainarg.isbuildfilesecho); std::cout << std::endl;
         std::cout << "isdemo: "; cout_bool(mainarg.isdemo); std::cout << std::endl;
         std::cout << "isdiff: "; cout_bool(mainarg.isdiff); std::cout << std::endl;
+        std::cout << "isminthread: "; cout_bool(mainarg.isminthread); std::cout << std::endl;
         std::cout << "gonmakefilepath: " << '"' << mainarg.gonmakefilepath.string() << '"' << std::endl; 
         std::cout << "outprogrampath: " << '"' << mainarg.outprogrampath.string() << '"' << std::endl; 
         std::cout << "threadcount: " << mainarg.threadcount << std::endl; 
