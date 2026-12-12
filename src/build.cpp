@@ -106,14 +106,20 @@ bool build(arg& aru, std::vector<buildqueue>& queue, css_t& cssl, std::string& o
     wo.index = &index;
     wo.errorcount = &errorcount;
     std::vector<std::thread> threads;
-    for (int i = 0; i < aru.threadcount; i++) {
+    int bthreadcount = aru.threadcount;
+    if (aru.isminthread) {
+        if (bthreadcount > queue.size()) {
+            bthreadcount = queue.size();
+        }
+    }
+    for (int i = 0; i < bthreadcount; i++) {
         if (aru.isdemo) {
             threads.emplace_back(compiletaskdemo, &wo, i);
         } else {
             threads.emplace_back(compiletask, &wo, i);
         }
     }
-    for (int i = 0; i < aru.threadcount; i++) {
+    for (int i = 0; i < bthreadcount; i++) {
         threads[i].join();
     }
 

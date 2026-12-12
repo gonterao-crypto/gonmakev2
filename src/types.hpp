@@ -26,6 +26,7 @@ struct arg {
     bool isdemo = false;
     bool isdiff = false;
     bool isrspfile = false;
+    bool isminthread = false;
     unsigned int threadcount = 2;
     fs::path gonmakefilepath = "";
     fs::path builddir = "";
